@@ -1,16 +1,7 @@
 import { Agent } from '@mastra/core/agent';
 import { weatherTool } from '../tools';
 import { scorers } from '../scorers';
-import { LibSQLStore } from '@mastra/libsql';
 import { Memory } from '@mastra/memory';
-
-// Initialize memory with LibSQLStore for persistence
-const memory = new Memory({
-  storage: new LibSQLStore({
-    id: 'weather-agent-memory-storage',
-    url: 'file:../mastra.db', // Or your database URL
-  }),
-});
 
 export const weatherAgent = new Agent({
   id: 'weather-agent',
@@ -31,7 +22,7 @@ export const weatherAgent = new Agent({
 `,
   model: process.env.MODEL || 'openai/gpt-4o',
   tools: { weatherTool },
-  memory,
+  memory: new Memory(),
   scorers: {
     toolCallAppropriateness: {
       scorer: scorers.toolCallAppropriatenessScorer,
